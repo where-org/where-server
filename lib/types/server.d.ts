@@ -56,4 +56,4 @@ export type ServerInit = (dir: string) => Promise<Server>;
 // const
 
 export declare const server: ServerInit;
-export declare const log: Where.Log;
+e xport declare const log: Where.Log;
