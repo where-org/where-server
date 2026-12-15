@@ -8,7 +8,7 @@ on:
         type: string
         required: true
       dry-run:
-        description: 'Run npm publish with --dry-run'
+        description: 'Run npm stage publish with --dry-run'
         type: boolean
         default: true
 
@@ -50,7 +50,7 @@ jobs:
             echo "::error::$name@$version is already published"
             exit 1
           fi
-          echo "::notice::Publishing $name@$version"
+          echo "::notice::Staging $name@$version"
 
-      - name: Publish
-        run: npm publish --access public ${{ inputs.dry-run && '--dry-run' || '' }}
+      - name: Stage publish
+        run: npm stage publish --access public ${{ inputs.dry-run && '--dry-run' || '' }}
