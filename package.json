@@ -3,7 +3,7 @@
   "version": "2.0.4",
   "description": "A REST API server driven by extensible modules",
   "license": "MIT",
-  "author": "Masafumi Sasahara <masafumi@sashara.io> (https://github.com/masafumi-sasahara/)",
+  "author": "Masafumi Sasahara <masafumi@sasahara.io> (https://github.com/masafumi-sasahara/)",
   "homepage": "https://where-org.com/",
   "repository": {
     "type": "git",
@@ -16,6 +16,14 @@
   "type": "module",
   "main": "index.js",
   "types": "index.d.ts",
+  "files": [
+    "bin/",
+    "config/",
+    "lib/",
+    "public/",
+    "index.js",
+    "index.d.ts"
+  ],
   "imports": {
     "#module/*": "./lib/module/*/index.js"
   },
