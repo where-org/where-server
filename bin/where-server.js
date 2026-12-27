@@ -38,7 +38,7 @@ const main = async (dir) => {
   const socket = await import('@where-org/where-socket').catch(err => {
 
     if (err.code !== 'ERR_MODULE_NOT_FOUND') {
-      ;;; where.log({ error: err.stack });
+      ;;; where.log.error({ error: err.stack });
     }
     return null;
 
@@ -57,16 +57,16 @@ const main = async (dir) => {
     const webSocketServer = await socket.createSocket(
         { ...socketConfig, app: socketAppMergedConfig }, httpServer).catch(err => {
 
-      if (!err instanceof AggregateError) {
+      if (!(err instanceof AggregateError)) {
         throw err;
       }
-      ;;; where.log({ error: err.message });
+      ;;; where.log.error({ error: err.message });
     });
 
   }
 
   httpServer.listen(port, bind, () => {
-    ;;; where.log(`Listening on ${bind}:${port}`);
+    ;;; where.log.info(`Listening on ${bind}:${port}`);
   });
 
   httpServer.on('error', (err) => {
@@ -86,7 +86,7 @@ const main = async (dir) => {
       throw err;
     }
 
-    ;;; where.log({ error });
+    ;;; where.log.error({ error });
     process.exit(1);
   });
 
