@@ -3,10 +3,12 @@ http:
   limit: 2gb
   tmpdir: ../tmp
   index: true
+  trustProxy: loopback
 
 api:
   version:
   - v2
+  limit: 1000
 
 cors:
   origin:

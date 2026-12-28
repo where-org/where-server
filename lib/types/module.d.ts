@@ -1,21 +1,35 @@
 import type * as Where from '@where-org/where-common';
-import type { ServerError } from './server.js';
-
-// lib/app/index.js
 
 import type { App } from './app.js';
+import type { Auth, JwtPayload } from './auth.js';
 
 // where-server-app-module
 
 // parameters
 
+// ServerAppUser
+export type ServerAppUser = {
+  grantedScopes: { [scope: string]: 'read' | 'write' },
+  [key: string]: any,
+};
+
 // ServerAppRef
-export type ServerAppRef = Where.DataObject;
+export type ServerAppRef = {
+
+  user       : ServerAppUser,
+  ip         : string,
+  protocol   : string,
+  originalUrl: string,
+  host?      : string,
+
+  [key: string]: any,
+
+};
 
 // ServerAppScope
 export type ServerAppScope = string;
 
-// ServerAppFiles
+// ServerAppFile
 export type ServerAppFile = {
 
   fieldname   : string,
@@ -38,13 +52,13 @@ export type ServerAppFiles = ServerAppFile[];
 export interface ServerApp {
 
   get?
-    (ref: ServerAppRef, scope: ServerAppScope, condition?: Where.ConditionObject): Promise<Where.DataArray>;
+    (ref: ServerAppRef, scope: ServerAppScope, condition: Where.ConditionObject): Promise<Where.DataArray>;
 
   post?
-    (ref: ServerAppRef, scope: ServerAppScope, data: Where.DataArray, files?: ServerAppFiles): Promise<Where.DataArray>;
+    (ref: ServerAppRef, scope: ServerAppScope, data: Where.DataArray, files: ServerAppFiles): Promise<Where.DataArray>;
 
   put?
-    (ref: ServerAppRef, scope: ServerAppScope, data: Where.DataArray, condition: Where.ConditionObject, files?: ServerAppFiles): Promise<Where.DataArray>;
+    (ref: ServerAppRef, scope: ServerAppScope, data: Where.DataArray, condition: Where.ConditionObject, files: ServerAppFiles): Promise<Where.DataArray>;
 
   delete?
     (ref: ServerAppRef, scope: ServerAppScope, condition: Where.ConditionObject): Promise<Where.DataArray>;
@@ -57,26 +71,23 @@ export interface ServerApp {
 // constructor parameters
 
 // ServerAppConfig
-export type ServerAppConfig = Where.Credentials;
+export type ServerAppConfig = Where.ConfigObject & Where.Credentials;
 
 // Env - where.env
-export type Env<T = string | number> = Where.DataObject<T>;
+export type Env = {
+  SERVER_NAME: string, SERVER_VERSION: string, SERVER_MODE: string, SERVER_TMPDIR: string,
+};
+
+// Define - where.define
+export type Define = {
+  status: Where.Status,
+};
 
 // Common - where.common
-export type Common = {
-
-  file: Where.CommonFile,
-  util: Where.CommonUtil,
-
-};
+export type Common = Omit<Where.Common, 'init'>;
 
 // Cq - where.cq
-export type Cq = {
-
-  parse : Where.CqParse,
-  string: Where.CqString,
-
-};
+export type Cq = Where.Cq;
 
 // Da - where.da
 export type Da = {
@@ -86,36 +97,26 @@ export type Da = {
 // ServerAppLib
 export type ServerAppLib = {
 
-  server: {error: ServerError},
-  emit: Where.Emit,
-  log: Where.Log,
-  env: Env,
-  app: App,
-
+  define: Define,
+  env   : Env,
+  cq    : Cq,
+  da    : Da,
+  app   : App,
   common: Common,
-  cq: Cq,
-  da: Da,
+  emit  : Where.Emit,
+  log   : Where.Log,
 
-  ConnectionException: typeof Where.ConnectionException,
-  ServerException: typeof Where.ServerException,
-  UrlException: typeof Where.UrlException,
+  ConfigurationException: typeof Where.ConfigurationException,
+  ServerException       : typeof Where.ServerException,
 
 };
 
 // ServerAppDep
-type Methods = 'GET' | 'POST' | 'PUT' | 'DELETE';
-
 export type ServerAppDep = ServerApp & {
-
-  config: ServerAppConfig,
-
-  exclude: (method: Methods[]) => boolean,
 
   once: Where.Once,
   on  : Where.On,
   off : Where.Off,
-
-  [key: string]: any,
 
 };
 
@@ -126,36 +127,52 @@ export type ServerAppDepObject = {
 
 // where-server-auth-module
 
-//ServerAuthRef
-//ServerAuthUser
-//ServerAuthPassword
-//ServerAuthOption
-//ServerAuthExpandedData
-//ServerAuthData
+// parameters
+
+// ServerAuthRef
+export type ServerAuthRef = Omit<ServerAppRef, 'user'>;
+
+// ServerAuthToken
+export type ServerAuthToken = {
+  bearer?: string, apiKey?: string,
+};
+
+// ServerAuthResult
+export type ServerAuthResult = Where.DataObject<any>;
+
+// interface
 
 // ServerAuth
 export interface ServerAuth {
 
-  authenticate
-    (ref: any, user: any, password: any, option: any, expandedData: any): Promise<any>;
+  login?
+    (ref: ServerAuthRef, user: string, password: string): Promise<ServerAuthResult | false>;
 
-  authorize
-    (data: any): Promise<any>;
+  refresh?
+    (ref: ServerAuthRef, refreshToken: string): Promise<ServerAuthResult | false>;
+
+  verify
+    (ref: ServerAuthRef, token: ServerAuthToken): Promise<JwtPayload | false>;
 
 }
 
-// shortcut
-
-// parameters
-
-//export type Ref   = ServerAppRef;
-//export type Scope = ServerAppScope;
-//export type File  = ServerAppFile;
-//export type Files = ServerAppFiles;
-
 // constructor parameters
 
- 
-//export type Lib       = ServerAppLib;
-//export type Dep       = ServerAppDep;
-//export type DepObject = ServerAppDepObject;
+// ServerAuthConfig
+export type ServerAuthConfig = Where.ConfigObject & Where.Credentials;
+
+// ServerAuthLib
+export type ServerAuthLib = {
+
+  define: Define,
+  env   : Env,
+  cq    : Cq,
+  da    : Da,
+  auth  : Auth,
+  common: Where.Common,
+  log   : Where.Log,
+
+  ConfigurationException: typeof Where.ConfigurationException,
+  ServerException       : typeof Where.ServerException,
+
+};
