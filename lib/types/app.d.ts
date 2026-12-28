@@ -33,19 +33,19 @@ export type AppSqlWhere = (condition: any[], escape: Escape) => string;
 export type AppSqlOrder = (condition: any[], escape: Escape) => string;
 export type AppSqlLimit = (condition: any[], escape: Escape) => string;
 
+export type AppSqlCondition = {
+  parse: AppSqlParse, where: AppSqlWhere, order: AppSqlOrder, limit: AppSqlLimit,
+};
+
 // AppSql
 export type AppSql = {
 
-  parse: AppSqlParse,
+  condition: AppSqlCondition,
 
   select: AppSqlSelect,
   insert: AppSqlInsert,
   update: AppSqlUpdate,
   delete: AppSqlDelete,
-
-  where: AppSqlWhere,
-  order: AppSqlOrder,
-  limit: AppSqlLimit,
 
 };
 
@@ -67,7 +67,13 @@ export type AppNosqlWhere = <T, U>(values: T) => U;
 export type AppNosqlOrder = <T, U>(values: T) => U;
 export type AppNosqlLimit = <T, U>(values: T) => U;
 
+export type AppNosqlCondition = {
+  where: AppNosqlWhere, order: AppNosqlOrder, limit: AppNosqlLimit,
+};
+
 export type AppNosql = {
+
+  condition: AppNosqlCondition,
 
   select: AppNosqlSelect,
   insert: AppNosqlInsert,
@@ -75,10 +81,6 @@ export type AppNosql = {
   delete: AppNosqlDelete,
 
   projection: AppNosqlProjection,
-
-  where: AppNosqlWhere,
-  order: AppNosqlOrder,
-  limit: AppNosqlLimit,
 
 };
 

@@ -3,7 +3,7 @@
   "version": "2.0.4",
   "description": "A REST API server driven by extensible modules",
   "license": "MIT",
-  "author": "Masafumi Sasahara <masafumi@sashara.io> (https://github.com/masafumi-sasahara/)",
+  "author": "Masafumi Sasahara <masafumi@sasahara.io> (https://github.com/masafumi-sasahara/)",
   "homepage": "https://where-org.com/",
   "repository": {
     "type": "git",
@@ -16,6 +16,14 @@
   "type": "module",
   "main": "index.js",
   "types": "index.d.ts",
+  "files": [
+    "bin/",
+    "config/",
+    "lib/",
+    "public/",
+    "index.js",
+    "index.d.ts"
+  ],
   "imports": {
     "#module/*": "./lib/module/*/index.js"
   },
@@ -23,8 +31,11 @@
     "start": "NODE_ENV=$npm_config_mode node --env-file-if-exists=./.env ./bin/where-server.js ./config",
     "dev": "NODE_ENV=$npm_config_mode node --env-file-if-exists=./.env --watch ./bin/where-server.js ./config"
   },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "@where-org/where-common": "2.0.4",
+    "@where-org/where-common": "^2.0.4",
     "express": "^5.2.1",
     "express-ipfilter": "^1.4.0",
     "jose": "^6.1.3",
@@ -32,6 +43,7 @@
     "multer": "^2.0.2"
   },
   "devDependencies": {
-    "@types/express": "^5.0.6"
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12"
   }
 }
