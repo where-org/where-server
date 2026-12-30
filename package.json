@@ -35,7 +35,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@where-org/where-common": "^2.0.4",
+    "@where-org/where-common": "file:../common",
     "express": "^5.2.1",
     "express-ipfilter": "^1.4.0",
     "jose": "^6.1.3",
