@@ -1,0 +1,51 @@
+name: Test
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Ref to test (e.g. refs/tags/v2.1.0)'
+        type: string
+        required: true
+    secrets:
+      TESTER_DEPLOY_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          path: server
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          repository: where-org/where-tester
+          ssh-key: ${{ secrets.TESTER_DEPLOY_KEY }}
+          path: tester
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install where-server
+        working-directory: server
+        run: npm install
+
+      - name: Install where-tester
+        working-directory: tester
+        run: npm install
+
+      - name: Test
+        working-directory: tester
+        env:
+          WHERE_LOCAL: server
+        run: npm run release -- suites/server
