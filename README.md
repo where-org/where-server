@@ -17,7 +17,6 @@
   <a href="https://github.com/where-org/where-server/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@where-org/where-server?labelColor=222&color=fff" alt="License"></a>
 </p>
 
-<hr>
 
 ## Getting Started
 ```sh
