@@ -11,7 +11,7 @@ export type EscapeKey = <T>(key: T) => string;
 export type EscapeValue = <T>(value: T) => string;
 
 export type Escape = {
-  key: EscapeKey, value: EscapeValue,
+  key: EscapeKey, value: EscapeValue, like?: string,
 };
 
 export type AppSqlParse = 

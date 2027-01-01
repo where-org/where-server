@@ -1,7 +1,7 @@
 {
   "name": "@where-org/where-server",
   "version": "2.0.4",
-  "description": "A REST API server driven by extensible modules",
+  "description": "A REST API server composed from modules",
   "license": "MIT",
   "author": "Masafumi Sasahara <masafumi@sasahara.io> (https://github.com/masafumi-sasahara/)",
   "homepage": "https://where-org.com/",
@@ -35,7 +35,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@where-org/where-common": "^2.0.4",
+    "@where-org/where-common": "2.1.0",
     "express": "^5.2.1",
     "express-ipfilter": "^1.4.0",
     "jose": "^6.1.3",

@@ -17,3 +17,6 @@ cors:
 static:
   prefix: ''
   dir: ../public
+
+# log:
+#   level: info # debug, info, warn, error
