@@ -1,6 +1,6 @@
 {
   "name": "@where-org/where-server",
-  "version": "2.0.4",
+  "version": "2.1.0",
   "description": "A REST API server composed from modules",
   "license": "MIT",
   "author": "Masafumi Sasahara <masafumi@sasahara.io> (https://github.com/masafumi-sasahara/)",
