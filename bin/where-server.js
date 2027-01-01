@@ -12,11 +12,11 @@ const resolve = (module) => {
 // main
 const main = async (dir) => {
 
-  const port = process.env.npm_config_port || '5570',
-        bind = process.env.npm_config_bind || '0.0.0.0';
-
   // config
   const serverConfig = await where.loadConfig(dir);
+
+  const port = serverConfig.server.http.port ?? 5570,
+        bind = serverConfig.server.http.bind ?? '0.0.0.0';
 
   const serverAppConfig = Object.fromEntries(Object.entries(serverConfig.app).map(([k, v]) => {
 

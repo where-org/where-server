@@ -1,4 +1,6 @@
 http:
+  port: 5570
+  bind: 0.0.0.0
   prefix: /where
   limit: 2gb
   tmpdir: ../tmp
